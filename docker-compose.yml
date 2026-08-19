@@ -1,0 +1,19 @@
+services:
+  taxi-demand-api:
+    build: .
+    container_name: taxi-demand-darshita-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models
+    environment:
+      - MODEL_PATH=models/model.joblib
+      - MODEL_CARD_PATH=models/model_card.json
+      - LOG_DIR=logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

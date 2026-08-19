@@ -1,0 +1,39 @@
+{
+  "model_name": "xgboost_taxi_demand",
+  "model_version": "1.0.0",
+  "trained_at": "2026-08-18T19:16:49.457484+00:00",
+  "feature_columns": [
+    "location_id",
+    "hour",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_holiday",
+    "is_rush_hour",
+    "temperature_c",
+    "precipitation_mm",
+    "rolling_avg_1h",
+    "rolling_avg_24h"
+  ],
+  "target": "demand (ride requests per zone per 30-min interval)",
+  "horizon_minutes": 30,
+  "champion_metrics": {
+    "mae": 2.4860589504241943,
+    "rmse": 3.1315178610012,
+    "train_seconds": 2.7298030853271484
+  },
+  "candidates": {
+    "xgboost_taxi_demand": {
+      "mae": 2.4860589504241943,
+      "rmse": 3.1315178610012,
+      "train_seconds": 2.7298030853271484
+    },
+    "mlp_taxi_demand": {
+      "mae": 2.492576756767769,
+      "rmse": 3.158710552044441,
+      "train_seconds": 76.96942830085754
+    }
+  },
+  "training_rows": 345600,
+  "notes": "Trained on a locally generated synthetic dataset shaped like NYC TLC Trip Record Data, standing in for Aditya's MLflow-tracked training pipeline. Swap app/model_loader.py to load from MLflow Model Registry when that pipeline is available; this model_card.json mirrors the metadata an MLflow registry entry would carry."
+}
